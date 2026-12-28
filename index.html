@@ -258,20 +258,8 @@
       color: #6F6578;
     }
 
-    button[data-action="increase"] {
-      background: var(--ok);
-      box-shadow: 0 3px 10px rgba(61,171,142,0.30);
-      padding: 7px 12px;
-    }
-
     #saveDialogBtn {
       background: #20a69a;
-    }
-
-    button[data-action="decrease"] {
-      background: var(--danger);
-      box-shadow: 0 3px 10px rgba(200,81,74,0.28);
-      padding: 7px 12px;
     }
 
     button[data-action="adjust"] {
@@ -305,47 +293,69 @@
       font-size: 0.9rem;
     }
 
-    .btn-row {
-      margin-top: 12px;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-
-    .btn-col {
-      display: flex;
-      justify-content: center;
-    }
-
-    .btn-col-used {
-      order: 2;
-    }
-
-    .btn-col-added {
-      order: 1;
-    }
-
-    .btn-col button {
-      width: 70%;
-    }
-
-    .btn-row button {
-      border-radius: 999px;
-    }
-
     .card-actions {
-      display: flex;
+      display: grid;
+      grid-template-columns: repeat(6, minmax(44px, 1fr));
       align-items: center;
-      justify-content: space-between;
-      gap: 4px;
+      gap: 0;
       margin-top: 8px;
       padding-top: 4px;
       border-top: 1px solid var(--line);
     }
 
-    .card-actions .icon-btn {
+    .card-actions > button {
+      width: 100%;
+      max-width: 64px;
       min-width: 44px;
       min-height: 44px;
+      height: 44px;
+      padding: 0;
+      justify-self: center;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .quantity-btn {
+      background: transparent;
+      color: #fff;
+      border-radius: 8px;
+    }
+
+    .quantity-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+    }
+
+    [data-action="increase"] .quantity-mark {
+      background: var(--ok);
+    }
+
+    [data-action="decrease"] .quantity-mark {
+      background: var(--danger);
+    }
+
+    .quantity-mark svg {
+      width: 18px;
+      height: 18px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2.5;
+      stroke-linecap: round;
+      pointer-events: none;
+    }
+
+    @media (max-width: 350px) {
+      .card-actions { margin-inline: -4px; }
+    }
+
+    @media (max-width: 319px) {
+      .card-actions { grid-template-columns: repeat(3, minmax(44px, 1fr)); }
     }
 
     .history-toggle {
@@ -899,14 +909,6 @@
             <div class="small">補充目安：${escapeHtml(thresholdText)}</div>
             ${item.memo ? `<div class="memo">メモ：${escapeHtml(item.memo)}</div>` : ""}
 
-            <div class="btn-row">
-              <div class="btn-col btn-col-used">
-                <button data-action="decrease" data-id="${itemId}" class="danger">－ 使った量</button>
-              </div>
-              <div class="btn-col btn-col-added">
-                <button data-action="increase" data-id="${itemId}">＋ 増えた量</button>
-              </div>
-            </div>
             <div class="card-actions">
               <button type="button" data-action="history" data-id="${itemId}" class="icon-btn history-toggle" aria-label="履歴" aria-expanded="${isExpanded}" aria-controls="${historyId}">
                 <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
@@ -926,6 +928,16 @@
                 <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
                   <use href="#icon-delete"></use>
                 </svg>
+              </button>
+              <button type="button" data-action="increase" data-id="${itemId}" class="quantity-btn" aria-label="増えた量">
+                <span class="quantity-mark" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" focusable="false"><path d="M12 5v14M5 12h14"/></svg>
+                </span>
+              </button>
+              <button type="button" data-action="decrease" data-id="${itemId}" class="quantity-btn" aria-label="使った量">
+                <span class="quantity-mark" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" focusable="false"><path d="M5 12h14"/></svg>
+                </span>
               </button>
             </div>
             <div id="${historyId}" class="history"${isExpanded ? "" : " hidden"}>
